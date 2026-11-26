@@ -126,6 +126,14 @@ function Profile() {
 
         <button
           type="button"
+          className="my-orders-btn"
+          onClick={() => navigate("/my-orders")}
+        >
+          My Orders
+        </button>
+
+        <button
+          type="button"
           className="back-home-btn"
           onClick={() => navigate("/home")}
         >

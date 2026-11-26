@@ -1,0 +1,260 @@
+.my-orders-page {
+  width: min(100% - 32px, 1000px);
+  margin: 36px auto;
+  color: #172554;
+  font-family: Arial, sans-serif;
+}
+
+.my-orders-page h2 {
+  margin: 0 0 24px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.order-card {
+  margin-bottom: 18px;
+  padding: 22px 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #2563eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  overflow-wrap: anywhere;
+}
+
+.order-card h3 {
+  margin: 0 0 14px;
+  color: #1d4ed8;
+  font-size: 16px;
+}
+
+.order-card p {
+  margin: 9px 0;
+  color: #475569;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.order-card p:first-of-type {
+  color: #172554;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.my-orders-page > p {
+  padding: 24px;
+  background: #f8fafc;
+  border-radius: 10px;
+  color: #475569;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .my-orders-page {
+    width: calc(100% - 24px);
+    margin: 24px auto;
+  }
+
+  .my-orders-page h2 {
+    font-size: 24px;
+  }
+
+  .order-card {
+    padding: 18px;
+  }
+
+  .order-card h3 {
+    font-size: 14px;
+  }
+}
+
+
+
+
+.my-orders-page {
+  width: min(100% - 32px, 1000px);
+  margin: 36px auto;
+  color: #172554;
+  font-family: Arial, sans-serif;
+}
+
+.my-orders-page h2 {
+  margin: 0 0 24px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.order-card {
+  margin-bottom: 18px;
+  padding: 22px 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #2563eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  overflow-wrap: anywhere;
+}
+
+.order-card h3 {
+  margin: 0 0 14px;
+  color: #1d4ed8;
+  font-size: 16px;
+}
+
+.order-card p {
+  margin: 9px 0;
+  color: #475569;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.order-card p:first-of-type {
+  color: #172554;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.my-orders-page > p {
+  padding: 24px;
+  background: #f8fafc;
+  border-radius: 10px;
+  color: #475569;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .my-orders-page {
+    width: calc(100% - 24px);
+    margin: 24px auto;
+  }
+
+  .my-orders-page h2 {
+    font-size: 24px;
+  }
+
+  .order-card {
+    padding: 18px;
+  }
+
+  .order-card h3 {
+    font-size: 14px;
+  }
+}
+
+
+.order-items {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.order-product-image {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.order-item-details h4 {
+  margin: 0 0 8px;
+  color: #172554;
+}
+
+.order-item-details p {
+  margin: 5px 0;
+}
+
+.order-items {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 0;
+}
+
+.order-product-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.order-product-image {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  object-fit: contain;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  transition: transform 0.2s ease;
+}
+
+.order-product-link h4 {
+  margin: 0;
+  color: #172554;
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.order-product-link:hover h4 {
+  color: #2563eb;
+}
+
+.order-product-link:hover .order-product-image {
+  transform: scale(1.04);
+}
+
+.order-item-details {
+  margin-left: auto;
+  color: #475569;
+}
+
+.order-item-details p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .order-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .order-product-image {
+    width: 75px;
+    height: 75px;
+  }
+
+  .order-product-link {
+    gap: 10px;
+  }
+
+  .order-product-link h4 {
+    font-size: 14px;
+  }
+
+  .order-item-details {
+    width: 100%;
+    margin-left: 0;
+    padding-left: 85px;
+  }
+}

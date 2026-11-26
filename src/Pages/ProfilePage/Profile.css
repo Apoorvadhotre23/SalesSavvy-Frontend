@@ -206,3 +206,23 @@
   }
 }
 
+
+/*My orders*/
+
+.my-orders-btn {
+  display: block;
+  margin: 18px auto 0;
+  padding: 10px 28px;
+  background: #ffffff;
+  color: #087bfa;
+  border: 1px solid #087bfa;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.my-orders-btn:hover {
+  background: #e8f3ff;
+}

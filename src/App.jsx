@@ -11,6 +11,7 @@ import Header from './Components/Header/Header.jsx'
 import Cart from "./Pages/Cart/Cart";
 import Checkout from "./pages/Checkout/Checkout";
 import OrderSuccess from "./pages/OrderSuccess/OrderSuccess";
+import MyOrders from "./pages/MyOrders/MyOrders";
 
 function AppContent() {
 
@@ -20,6 +21,7 @@ function AppContent() {
     location.pathname === "/home" ||
     location.pathname === "/profile" ||
     location.pathname === "/cart" ||
+    location.pathname === "/my-orders" ||
     location.pathname.startsWith("/products/") ||
     location.pathname.startsWith("/category/");
 
@@ -39,6 +41,7 @@ function AppContent() {
         <Route path="/cart" element={<Cart />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/order-success" element={<OrderSuccess />} />
+        <Route path="/my-orders" element={<MyOrders />} />
       </Routes>
     </>
   );
