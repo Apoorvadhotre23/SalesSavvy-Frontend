@@ -1,16 +1,18 @@
 import { useEffect, useState } from "react";
-import "./Profile.css";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, UserRound, Hash, Mail, ShieldCheck } from "lucide-react";
-
+import { UserRound, House, Package, UserRoundPen, LogOut } from "lucide-react";
+import "./Profile.css";
 
 function Profile() {
   const navigate = useNavigate();
+
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [loggingOut, setLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState("");
+
+  const [sessionExpired, setSessionExpired] = useState(false);
 
   useEffect(() => {
     async function fetchProfile() {
@@ -19,6 +21,11 @@ function Profile() {
           method: "GET",
           credentials: "include",
         });
+
+        if (response.status === 401) {
+          setSessionExpired(true);
+          return;
+        }
 
         if (!response.ok) {
           throw new Error("Unable to fetch profile");
@@ -36,16 +43,6 @@ function Profile() {
     fetchProfile();
   }, []);
 
-  if (loading) {
-    return <p>Loading profile...</p>;
-  }
-
-  if (error) {
-    return <p>{error}</p>;
-  }
-
-  // Logout implementation
-
   const handleLogout = async () => {
     setLoggingOut(true);
     setLogoutError("");
@@ -61,95 +58,92 @@ function Profile() {
       }
 
       navigate("/home", { replace: true });
-    } catch (error) {
-      setLogoutError(error.message);
+    } catch (err) {
+      setLogoutError(err.message);
     } finally {
       setLoggingOut(false);
     }
   };
 
+  if (loading) {
+    return <p className="profile-message">Loading profile...</p>;
+  }
+
+  if (sessionExpired) {
+  return (
+    <div className="profile-session-expired">
+      <h2>Session Expired</h2>
+      <p>Your session has expired. Please log in again to continue.</p>
+
+      <button
+        type="button"
+        onClick={() => navigate("/login", { replace: true })}
+      >
+        Login
+      </button>
+    </div>
+  );
+}
+
+if (error) {
+  return <p className="profile-message profile-error">{error}</p>;
+}
+
   return (
     <div className="profile-page">
-      <div className="profile-container">
-        <div className="profile-header">
+      <div className="profile-menu">
+        <div className="profile-user">
+          <div className="profile-avatar">
+            <UserRound size={42} />
+          </div>
+
+          <div className="profile-user-info">
+            <h2>{user.username}</h2>
+            <p>{user.role}</p>
+            <span className="profile-user-email">{user.email}</span>
+          </div>
+        </div>
+
+        <div className="profile-menu-items">
           <button
-            className="profile-back-icon"
+            type="button"
+            className="profile-menu-item"
             onClick={() => navigate("/home")}
-            aria-label="Back to Home"
           >
-            <ArrowLeft size={24} />
+            <House size={20} />
+            <span>Home</span>
           </button>
 
-          <h2>My Profile</h2>
+          <button
+            type="button"
+            className="profile-menu-item"
+            onClick={() => navigate("/my-orders")}
+          >
+            <Package size={20} />
+            <span>My Orders</span>
+          </button>
+
+          <button
+            type="button"
+            className="profile-menu-item"
+            onClick={() => navigate("/update-profile")}
+          >
+            <UserRoundPen size={20} />
+            <span>Update Profile</span>
+          </button>
+
+          <button
+            type="button"
+            className="profile-menu-item profile-logout-item"
+            onClick={handleLogout}
+            disabled={loggingOut}
+          >
+            <LogOut size={20} />
+            <span>{loggingOut ? "Logging out..." : "Logout"}</span>
+          </button>
         </div>
 
-        <div className="profile-avatar">
-          <UserRound size={45} />
-        </div>
-
-        <h2 className="profile-username">{user.username}</h2>
-        <p className="profile-role">{user.role}</p>
-
-        <div className="profile-details">
-          <div className="profile-detail-row">
-            <Hash size={22} />
-            <div>
-              <span>User ID</span>
-              <p>{user.userId}</p>
-            </div>
-          </div>
-
-          <div className="profile-detail-row">
-            <UserRound size={22} />
-            <div>
-              <span>Username</span>
-              <p>{user.username}</p>
-            </div>
-          </div>
-
-          <div className="profile-detail-row">
-            <Mail size={22} />
-            <div>
-              <span>Email</span>
-              <p>{user.email}</p>
-            </div>
-          </div>
-
-          <div className="profile-detail-row">
-            <ShieldCheck size={22} />
-            <div>
-              <span>Role</span>
-              <p>{user.role}</p>
-            </div>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          className="my-orders-btn"
-          onClick={() => navigate("/my-orders")}
-        >
-          My Orders
-        </button>
-
-        <button
-          type="button"
-          className="back-home-btn"
-          onClick={() => navigate("/home")}
-        >
-          Back to Home
-        </button>
-
-        {logoutError && <p className="logout-error">{logoutError}</p>}
-
-        <button
-          type="button"
-          className="profile-logout-btn"
-          onClick={handleLogout}
-          disabled={loggingOut}
-        >
-          {loggingOut ? "Logging out..." : "Logout"}
-        </button>
+        {logoutError && <p className="profile-logout-error">{logoutError}</p>}
       </div>
     </div>
   );
