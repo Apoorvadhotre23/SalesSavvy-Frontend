@@ -13,6 +13,7 @@ import Checkout from "./pages/Checkout/Checkout";
 import OrderSuccess from "./pages/OrderSuccess/OrderSuccess";
 import MyOrders from "./pages/MyOrders/MyOrders";
 import UpdateProfile from "./Pages/ProfilePage/UpdateProfile.jsx";
+import AdminDashboard from "./Pages/AdminDashboard/AdminDashboard.jsx";
 
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
@@ -110,6 +111,8 @@ function AppContent() {
             </ProtectedRoute>
           }
         />
+
+        <Route path="/admin-dashboard" element={<AdminDashboard />} />
       </Routes>
     </>
   );
