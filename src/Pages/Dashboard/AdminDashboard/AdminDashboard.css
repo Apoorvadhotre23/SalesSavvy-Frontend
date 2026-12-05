@@ -1,0 +1,108 @@
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 20px 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.admin-header h1 {
+  font-size: 25px;
+  color: #14213d;
+  margin: 0;
+}
+
+.admin-profile {
+  font-weight: 600;
+  color: #334155;
+}
+
+/* Statistics */
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  padding: 25px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.stat-card h3 {
+  font-size: 15px;
+  color: #64748b;
+}
+
+.stat-card p {
+  font-size: 30px;
+  font-weight: bold;
+  color: #172554;
+  margin-bottom: 0;
+}
+
+.products-card {
+  border-left: 5px solid #2684ff;
+}
+
+.orders-card {
+  border-left: 5px solid #22c55e;
+}
+
+.users-card {
+  border-left: 5px solid #a855f7;
+}
+
+.sales-card {
+  border-left: 5px solid #f59e0b;
+}
+
+/* Dashboard Panels */
+
+.admin-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.admin-panel {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.admin-panel h2 {
+  color: #14213d;
+  font-size: 19px;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+  .admin-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .admin-content {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-header h1 {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 500px) {
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+}

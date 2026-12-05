@@ -1,0 +1,67 @@
+.add-product-container {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  max-width: 850px;
+}
+
+.add-product-container h2 {
+  color: #14213d;
+  margin-bottom: 25px;
+}
+
+.add-product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #334155;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+  font-family: Arial, sans-serif;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: #2478ed;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
+.save-product-btn {
+  background: #2478ed;
+  color: white;
+  padding: 13px;
+  border: none;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 180px;
+}
+
+.save-product-btn:hover {
+  background: #155dcc;
+}
